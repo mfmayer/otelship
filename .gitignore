@@ -1,0 +1,15 @@
+# Build and test artifacts
+/bin/
+/dist/
+*.test
+coverage.out
+
+# Local credentials/configuration
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store

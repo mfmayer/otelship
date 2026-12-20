@@ -1,0 +1,20 @@
+// Run once as an authorized ADX administrator in the destination database.
+// Change OTELLogs consistently if a different table is configured.
+// Compatible with the OpenTelemetry Collector Azure Data Explorer log schema.
+.create-merge table OTELLogs (
+    Timestamp: datetime,
+    ObservedTimestamp: datetime,
+    TraceID: string,
+    SpanID: string,
+    SeverityText: string,
+    SeverityNumber: int,
+    Body: string,
+    ResourceAttributes: dynamic,
+    LogsAttributes: dynamic
+)
+
+// Optional explicit mapping. Configure MappingName: "OTELLogsMapping".
+.create-or-alter table OTELLogs ingestion json mapping "OTELLogsMapping" '[{"Column":"Timestamp","Properties":{"Path":"$.Timestamp"}},{"Column":"ObservedTimestamp","Properties":{"Path":"$.ObservedTimestamp"}},{"Column":"TraceID","Properties":{"Path":"$.TraceID"}},{"Column":"SpanID","Properties":{"Path":"$.SpanID"}},{"Column":"SeverityText","Properties":{"Path":"$.SeverityText"}},{"Column":"SeverityNumber","Properties":{"Path":"$.SeverityNumber"}},{"Column":"Body","Properties":{"Path":"$.Body"}},{"Column":"ResourceAttributes","Properties":{"Path":"$.ResourceAttributes"}},{"Column":"LogsAttributes","Properties":{"Path":"$.LogsAttributes"}}]'
+
+// Only if managed/streaming ingestion is desired and enabled on the cluster:
+// .alter table OTELLogs policy streamingingestion enable
