@@ -51,8 +51,6 @@ together; you can also use the exporter directly with your own provider.
 
 ## Installation
 
-Once the repository is published:
-
 ```sh
 go get github.com/mfmayer/otelship/exporters/adx
 go get github.com/mfmayer/otelship/logging
